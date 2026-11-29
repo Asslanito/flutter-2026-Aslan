@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -18,6 +19,20 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final _picker = ImagePicker();
+  bool _busy = false;
+  Future<void> _pick(Future<void> Function() action) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await action();
+    } on PlatformException {
+      if (mounted) _say('Could not open the camera or photo library.');
+    } on FileSystemException {
+      if (mounted) _say('Could not save the photo.');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
   void _say(String text) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
@@ -37,7 +52,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _say('The camera flow works on Android / iOS only.');
       return;
     }
-    // At the moment of the tap — never in initState.
     final status = await Permission.camera.request();
     if (!mounted) return;
     switch (status) {
@@ -88,7 +102,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  /// Copies the picked file into Documents so it survives a restart.
   Future<void> _adopt(XFile? picked) async {
     if (picked == null) return; // Cancel
     if (kIsWeb) {
@@ -124,13 +137,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             const SizedBox(height: 24),
             FilledButton.icon(
-              onPressed: _choose,
+              onPressed: _busy ? null : () => _pick(_choose),
               icon: const Icon(Icons.photo_library),
               label: const Text('Choose photo'),
             ),
             const SizedBox(height: 12),
             FilledButton.tonalIcon(
-              onPressed: _take,
+              onPressed: _busy ? null : () => _pick(_take),
               icon: const Icon(Icons.photo_camera),
               label: const Text('Take photo'),
             ),
