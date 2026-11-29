@@ -1,0 +1,15 @@
+build/
+.dart_tool/
+.flutter-plugins-dependencies
+*.jks
+*.keystore
+android/key.properties
+android/local.properties
+env/*.local.json
+releases/
+.gradle/
+.cxx/
+.idea/
+*.iml
+**/ephemeral/
+**/GeneratedPluginRegistrant.*
