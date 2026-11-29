@@ -14,6 +14,18 @@ class UsersModel extends ChangeNotifier {
   bool loading = false;
   bool saving = false;
   bool fromCache = false;
+  bool _alive = true;
+  int _request = 0;
+  void _changed() {
+    if (_alive) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _alive = false;
+    _request++;
+    super.dispose();
+  }
 
   List<String> get cities => ({
     for (final u in items)
@@ -21,33 +33,37 @@ class UsersModel extends ChangeNotifier {
   }.toList()..sort());
 
   Future<void> load() async {
+    final request = ++_request;
     loading = true;
     error = null;
-    notifyListeners();
+    _changed();
     try {
       final r = await _repo.getAll();
+      if (request != _request) return;
       items = r.items;
       fromCache = r.fromCache;
     } on ApiException catch (e) {
+      if (request != _request) return;
       error = e;
       fromCache = false;
     } finally {
-      loading = false;
-      notifyListeners();
+      if (request == _request) {
+        loading = false;
+        _changed();
+      }
     }
   }
 
-  /// Throws [ApiException] to the caller (the form shows a SnackBar).
   Future<void> create(User draft) async {
     if (saving) return; // a double tap sends one request
     saving = true;
-    notifyListeners();
+    _changed();
     try {
       final created = await _repo.create(draft);
       items = [created, ...items];
     } finally {
       saving = false;
-      notifyListeners();
+      _changed();
     }
   }
 }

@@ -10,7 +10,6 @@ class SettingsModel extends ChangeNotifier {
   String? city;
   String? avatarPath;
 
-  // The screen never waits for the disk: notify first, write second.
   Future<void> setDark(bool v) async {
     dark = v;
     notifyListeners();

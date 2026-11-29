@@ -21,3 +21,11 @@ Failing tests:
   C:/Users/Aslan/Desktop/4course/Ads/flutter_course/users/test/fixtures/print_trace.dart: capture the original unhandled latitude error
 ~~~
 The message identifies the invalid cast. The first project frame is Geo.fromJson at geo.dart line 9, column 35. UsersModel.load awaited BrokenLatitude.getAll, which awaited a future before calling User.fromJson → Address.fromJson → Geo.fromJson. The test runner folds the asynchronous caller in this output. Geo enforces the field contract, while HttpUserRepository maps the malformed input to a screen-safe BadResponseException.
+
+## Practice 14
+Version 1.0.1 is the human-facing version name and +2 is the build number. Increase the build number on each upload.
+Compile-time values are fixed when Dart compiles. The debug host preference is separate state and is visible only in debug. Cache files are partitioned by the selected host.
+The signing key lives in the sibling local-signing directory outside this repository. Backup on another device remains outstanding.
+Possession of the private key permits signing updates for the same application identity, subject to distribution access. Play App Signing can keep the app signing key separate from an upload key.
+History-removal commands are git filter-repo --path android/key.properties --invert-paths and git filter-repo --path-glob '*.jks' --invert-paths. They have not been needed or run.
+Symbols are archived with each APK under releases/<version>/symbols. Decode a Dart stack with flutter symbolize -i crash.txt -d releases/1.0.1+2/symbols/app.android-arm64.symbols.

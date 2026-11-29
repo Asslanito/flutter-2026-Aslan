@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+
+import 'about_screen.dart';
+import 'debug_host_tile.dart';
+
 import 'package:provider/provider.dart';
 
 import '../auth/auth_model.dart';
@@ -23,6 +28,13 @@ class SettingsScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
         children: [
+          ListTile(
+            title: const Text("About"),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
+            ),
+          ),
+          if (kDebugMode) const DebugHostTile(),
           SwitchListTile(
             title: const Text('Dark mode'),
             value: s.dark,

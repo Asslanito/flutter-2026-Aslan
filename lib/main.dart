@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:flutter/foundation.dart';
+
+import 'core/env.dart';
+import 'features/users/fake_user_repository.dart';
 import 'core/api/api_client.dart';
 import 'core/storage/secure_store.dart';
 import 'features/auth/auth_model.dart';
@@ -16,7 +20,6 @@ import 'features/users/users_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized(); // before any plugin
 
-  // Read the disk BEFORE the first frame: no flash of the wrong theme.
   final prefs = SharedPreferencesAsync();
   final dark = await prefs.getBool('darkMode') ?? false;
   final city = await prefs.getString('cityFilter'); // String?
@@ -25,13 +28,19 @@ Future<void> main() async {
   final store = SecureStore();
   final token = await store.readToken();
 
-  final api = ApiClient.live(store);
+  final host = kDebugMode
+      ? (await prefs.getString('debugHost') ?? Env.host)
+      : Env.host;
+  final api = ApiClient.live(store, host: host);
 
-  final UserRepository repo = HttpUserRepository.live(api, UsersCache());
-  // final UserRepository repo = FakeUserRepository();
+  final UserRepository repo = Env.useFakes
+      ? FakeUserRepository()
+      : HttpUserRepository.live(api, UsersCache(namespace: () => api.host));
+
   runApp(
     MultiProvider(
       providers: [
+        Provider.value(value: api),
         ChangeNotifierProvider(
           create: (_) => SettingsModel(
             prefs,

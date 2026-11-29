@@ -7,11 +7,14 @@ import 'package:path_provider/path_provider.dart';
 
 import 'user.dart';
 
-/// The last good list, in the Documents directory (never Temporary).
 class UsersCache {
+  UsersCache({this.namespace});
+  final String Function()? namespace;
   Future<File> _file() async {
     final dir = await getApplicationDocumentsDirectory();
-    return File('${dir.path}/users.json');
+    return File(
+      '${dir.path}/users-${Uri.encodeComponent(namespace?.call() ?? 'default')}.json',
+    );
   }
 
   Future<void> save(List<User> list) async {

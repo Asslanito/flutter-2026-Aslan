@@ -8,7 +8,6 @@ import 'package:http/http.dart' as http;
 import '../storage/secure_store.dart';
 import 'api_exception.dart';
 
-/// Knows http. Throws only [ApiException]s. Adds the Authorization header itself.
 class ApiClient {
   ApiClient(
     this._client,
@@ -16,12 +15,12 @@ class ApiClient {
     this.host = 'jsonplaceholder.typicode.com',
   });
 
-  /// Composition-root helper so main.dart does not import package:http.
-  factory ApiClient.live(SecureStore store) => ApiClient(http.Client(), store);
+  factory ApiClient.live(SecureStore store, {required String host}) =>
+      ApiClient(http.Client(), store, host: host);
 
   final http.Client _client;
   final SecureStore _store;
-  final String host;
+  String host;
 
   Future<Map<String, String>> _headers() async => {
     'Accept': 'application/json',
@@ -61,7 +60,6 @@ class ApiClient {
     }
   }
 
-  // Status first, body second — always.
   void _check(http.Response r) {
     final s = r.statusCode;
     if (s == 401) throw const UnauthorizedException();
@@ -79,7 +77,6 @@ class ApiClient {
   }
 
   void _log(String method, Uri uri, http.Response r) {
-    // The token is never logged. assert => debug builds only.
     assert(() {
       log(
         '$method $uri -> ${r.statusCode} (${r.bodyBytes.length} B)',
