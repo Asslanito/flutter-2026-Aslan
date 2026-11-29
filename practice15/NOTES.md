@@ -6,3 +6,5 @@ The supplied practice refers to a twenty-question bank in the lecture, but the a
 The profile review, classmate review and two CV reviewers' answers require real observations. Record them here after those activities. The current GitHub URL comes from the existing Flutter repository configuration.
 
 The CV uses the given name Aslan and the verified GitHub handle Asslanito. City, email, LinkedIn, degree and graduation year need confirmation before the CV is sent.
+
+Source and APKs are published on the Flutter coursework branch and v1.0.1 release. The source review is PR 2.

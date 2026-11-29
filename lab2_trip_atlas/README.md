@@ -50,3 +50,6 @@ flutter test --no-pub
 bash tool/check_layers.sh
 No output
 ~~~
+
+## Download
+Signed APKs are available in [GitHub Releases](https://github.com/Asslanito/flutter-2026-Aslan/releases/tag/v1.0.1). Trip Atlas is labelled as an offline demo. The source review is [PR 2](https://github.com/Asslanito/flutter-2026-Aslan/pull/2).

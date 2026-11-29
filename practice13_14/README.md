@@ -25,7 +25,8 @@ main.dart selects the repository. UsersModel takes UserRepository through its co
 - [x] INTERNET and camera permissions.
 - [x] APK and AAB builds succeeded.
 - [ ] Physical-phone installation and mobile-data checks.
-- [ ] GitHub Release, real-phone screenshot and external key backup.
+- [x] GitHub Release with arm64 APK.
+- [ ] Real-phone screenshot and external key backup.
 The APK certificate was verified with apksigner. keytool -printcert -jarfile does not inspect this APK's v2/v3 signing block. See docs/signing-certificate.txt.
 ## Quality checks
 ~~~text
@@ -38,3 +39,6 @@ Formatted source; verification command is dart format --output=none --set-exit-i
 bash tool/check_layers.sh
 No output
 ~~~
+
+## Download
+Signed APKs are available in [GitHub Releases](https://github.com/Asslanito/flutter-2026-Aslan/releases/tag/v1.0.1). Trip Atlas is labelled as an offline demo. The source review is [PR 2](https://github.com/Asslanito/flutter-2026-Aslan/pull/2).
