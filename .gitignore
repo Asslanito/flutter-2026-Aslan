@@ -13,3 +13,8 @@ releases/
 *.iml
 **/ephemeral/
 **/GeneratedPluginRegistrant.*
+
+node_modules/
+**/build/
+**/.dart_tool/
+**/.flutter-plugins-dependencies/
