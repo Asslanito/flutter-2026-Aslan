@@ -8,6 +8,12 @@ class TripsModel extends ChangeNotifier {
  List<Trip> items=[];
  ApiException? error;
  bool loading=false,saving=false,_alive=true;
+ bool _signedIn=false;
+ void setSession(bool signedIn){
+  if(_signedIn==signedIn)return;
+  _signedIn=signedIn;
+  if(signedIn){load();}else{_revision++;items=[];loading=false;error=null;_changed();}
+ }
  int _revision=0;
  void _changed(){if(_alive)notifyListeners();}
  Future<void> load()async{

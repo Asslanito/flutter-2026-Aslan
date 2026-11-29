@@ -17,7 +17,7 @@ class AuthModel extends ChangeNotifier {
   /// Fake login: any password of 8+ characters works, after one second.
   Future<void> login(String email, String password) async {
     await Future<void>.delayed(const Duration(seconds: 1));
-    if (password.length < 8) throw const InvalidCredentialsException();
+    if (email.toLowerCase() == 'blocked@example.org' || password.length < 8) throw const InvalidCredentialsException();
     final token = 'tok_${email.hashCode}';
     await _store.saveToken(token);
     _signedIn = true;

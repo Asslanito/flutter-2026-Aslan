@@ -2,12 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsModel extends ChangeNotifier {
-  SettingsModel(this._prefs, {required this.dark, this.city, this.avatarPath});
+  SettingsModel(this._prefs, {required this.dark, this.search, this.avatarPath});
 
   final SharedPreferencesAsync _prefs;
 
   bool dark;
-  String? city;
+  String? search;
   String? avatarPath;
 
   // The screen never waits for the disk: notify first, write second.
@@ -17,13 +17,13 @@ class SettingsModel extends ChangeNotifier {
     await _prefs.setBool('darkMode', v);
   }
 
-  Future<void> setCity(String? c) async {
-    city = c;
+  Future<void> setSearch(String? c) async {
+    search = c;
     notifyListeners();
     if (c == null) {
-      await _prefs.remove('cityFilter');
+      await _prefs.remove('initialSearch');
     } else {
-      await _prefs.setString('cityFilter', c);
+      await _prefs.setString('initialSearch', c);
     }
   }
 
