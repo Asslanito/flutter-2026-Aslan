@@ -29,3 +29,5 @@ The signing key lives in the sibling local-signing directory outside this reposi
 Possession of the private key permits signing updates for the same application identity, subject to distribution access. Play App Signing can keep the app signing key separate from an upload key.
 History-removal commands are git filter-repo --path android/key.properties --invert-paths and git filter-repo --path-glob '*.jks' --invert-paths. They have not been needed or run.
 Symbols are archived with each APK under releases/<version>/symbols. Decode a Dart stack with flutter symbolize -i crash.txt -d releases/1.0.1+2/symbols/app.android-arm64.symbols.
+
+Stack locations above describe the captured revision before the final comment cleanup.
