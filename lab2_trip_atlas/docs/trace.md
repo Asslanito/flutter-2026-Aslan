@@ -17,3 +17,5 @@ Failing tests:
 ~~~
 The first own frame is field in core/api/json_fields.dart, line 7 column 3. Country.fromJson called it at country.dart line 24 column 7. CatalogueModel catches ApiException to expose an error state.
 The normal suite contains the regression "country rejects incorrect population type". test/trace_capture.dart intentionally reproduces the failure when explicitly invoked.
+
+Stack locations above describe the captured revision before the final comment cleanup.
