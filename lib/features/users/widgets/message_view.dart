@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
+
 import 'scrollable_view.dart';
+
 class MessageView extends StatelessWidget {
-  const MessageView({super.key, required this.icon, required this.title, this.onRetry});
+  const MessageView({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.onRetry,
+  });
 
   final IconData icon;
   final String title;

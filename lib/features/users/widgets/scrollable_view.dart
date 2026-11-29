@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 class ScrollableView extends StatelessWidget {
   const ScrollableView({super.key, required this.child});
   final Widget child;

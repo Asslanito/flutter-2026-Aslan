@@ -16,10 +16,9 @@ class UsersModel extends ChangeNotifier {
   bool fromCache = false;
 
   List<String> get cities => ({
-        for (final u in items)
-          if (u.address.city.isNotEmpty) u.address.city,
-      }.toList()
-        ..sort());
+    for (final u in items)
+      if (u.address.city.isNotEmpty) u.address.city,
+  }.toList()..sort());
 
   Future<void> load() async {
     loading = true;

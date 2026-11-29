@@ -29,23 +29,23 @@ Future<void> main() async {
 
   final UserRepository repo = HttpUserRepository.live(api, UsersCache());
   // final UserRepository repo = FakeUserRepository();
-  runApp(MultiProvider(
-    providers: [
-      ChangeNotifierProvider(
-        create: (_) => SettingsModel(
-          prefs,
-          dark: dark,
-          city: city,
-          avatarPath: avatarPath,
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => SettingsModel(
+            prefs,
+            dark: dark,
+            city: city,
+            avatarPath: avatarPath,
+          ),
         ),
-      ),
-      ChangeNotifierProvider(create: (_) => AuthModel(store, token: token)),
-      ChangeNotifierProvider(
-        create: (_) => UsersModel(repo)..load(),
-      ),
-    ],
-    child: const App(),
-  ));
+        ChangeNotifierProvider(create: (_) => AuthModel(store, token: token)),
+        ChangeNotifierProvider(create: (_) => UsersModel(repo)..load()),
+      ],
+      child: const App(),
+    ),
+  );
 }
 
 class App extends StatelessWidget {

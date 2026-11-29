@@ -2,12 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsModel extends ChangeNotifier {
-  SettingsModel(
-    this._prefs, {
-    required this.dark,
-    this.city,
-    this.avatarPath,
-  });
+  SettingsModel(this._prefs, {required this.dark, this.city, this.avatarPath});
 
   final SharedPreferencesAsync _prefs;
 

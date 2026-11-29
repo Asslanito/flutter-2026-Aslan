@@ -35,18 +35,14 @@ class UserDetailScreen extends StatelessWidget {
           ListTile(
             title: const Text('Email'),
             subtitle: Text(user.email),
-            onTap: () => _open(
-              context,
-              Uri(scheme: 'mailto', path: user.email),
-            ),
+            onTap: () =>
+                _open(context, Uri(scheme: 'mailto', path: user.email)),
           ),
           ListTile(
             title: const Text('Phone'),
             subtitle: Text(user.phone),
-            onTap: () => _open(
-              context,
-              Uri(scheme: 'tel', path: user.phoneDigits),
-            ),
+            onTap: () =>
+                _open(context, Uri(scheme: 'tel', path: user.phoneDigits)),
           ),
           ListTile(
             title: const Text('Website'),
@@ -54,11 +50,9 @@ class UserDetailScreen extends StatelessWidget {
             onTap: site == null
                 ? null
                 : () => _open(
-                      context,
-                      Uri.parse(
-                        site.startsWith('http') ? site : 'https://$site',
-                      ),
-                    ),
+                    context,
+                    Uri.parse(site.startsWith('http') ? site : 'https://$site'),
+                  ),
           ),
           _row('Address', '${a.street}, ${a.suite}\n${a.city} ${a.zipcode}'),
           _row('Geo', '${a.geo.lat}, ${a.geo.lng}'),

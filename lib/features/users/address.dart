@@ -1,4 +1,5 @@
 import 'geo.dart';
+
 class Address {
   const Address({
     required this.street,
@@ -15,18 +16,18 @@ class Address {
   final Geo geo;
 
   factory Address.fromJson(Map<String, dynamic> json) => Address(
-        street: json['street'] as String,
-        suite: json['suite'] as String,
-        city: json['city'] as String,
-        zipcode: json['zipcode'] as String,
-        geo: Geo.fromJson(json['geo'] as Map<String, dynamic>),
-      );
+    street: json['street'] as String,
+    suite: json['suite'] as String,
+    city: json['city'] as String,
+    zipcode: json['zipcode'] as String,
+    geo: Geo.fromJson(json['geo'] as Map<String, dynamic>),
+  );
 
   Map<String, dynamic> toJson() => {
-        'street': street,
-        'suite': suite,
-        'city': city,
-        'zipcode': zipcode,
-        'geo': geo.toJson(),
-      };
+    'street': street,
+    'suite': suite,
+    'city': city,
+    'zipcode': zipcode,
+    'geo': geo.toJson(),
+  };
 }

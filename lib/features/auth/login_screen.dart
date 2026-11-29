@@ -55,8 +55,8 @@ class _LoginScreenState extends State<LoginScreen> {
               decoration: const InputDecoration(labelText: 'Email'),
               validator: (v) =>
                   RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v ?? '')
-                      ? null
-                      : 'Enter a valid email',
+                  ? null
+                  : 'Enter a valid email',
             ),
             TextFormField(
               controller: _password,

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+
 import 'scrollable_view.dart';
 import '../user.dart';
 import '../user_detail_screen.dart';
+
 class UserList extends StatelessWidget {
   const UserList({super.key, required this.items});
 

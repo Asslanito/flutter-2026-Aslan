@@ -4,6 +4,7 @@ import 'widgets/offline.dart';
 import 'widgets/server_error.dart';
 import 'widgets/generic_error.dart';
 import 'widgets/message_view.dart';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -12,7 +13,6 @@ import 'widgets/users_header.dart';
 import '../settings/settings_model.dart';
 
 import 'new_user_screen.dart';
-
 
 import 'users_model.dart';
 
@@ -36,17 +36,19 @@ class UsersScreen extends StatelessWidget {
             null => UserList(items: shown),
             NoConnectionException() => Offline(onRetry: m.load),
             NotFoundException() || UnauthorizedException() => MessageView(
-                icon: Icons.block,
-                title: 'The server rejected the request.',
-                onRetry: m.load,
-              ),
-            ServerException(:final status) =>
-              ServerError(status, onRetry: m.load),
+              icon: Icons.block,
+              title: 'The server rejected the request.',
+              onRetry: m.load,
+            ),
+            ServerException(:final status) => ServerError(
+              status,
+              onRetry: m.load,
+            ),
             BadResponseException() => const GenericError(),
           };
 
     return Scaffold(
-      appBar: UsersHeader(city:city),
+      appBar: UsersHeader(city: city),
       body: Column(
         children: [
           if (m.fromCache && m.error == null)
@@ -56,13 +58,15 @@ class UsersScreen extends StatelessWidget {
                 TextButton(onPressed: m.load, child: const Text('Retry')),
               ],
             ),
-          Expanded(child: RefreshIndicator(onRefresh: m.load, child: body)),
+          Expanded(
+            child: RefreshIndicator(onRefresh: m.load, child: body),
+          ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const NewUserScreen()),
-        ),
+        onPressed: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const NewUserScreen())),
         child: const Icon(Icons.add),
       ),
     );

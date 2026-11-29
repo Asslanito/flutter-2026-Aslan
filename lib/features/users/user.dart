@@ -1,6 +1,7 @@
 import 'address.dart';
 export 'geo.dart';
 export 'address.dart';
+
 class User {
   const User({
     required this.id,
@@ -42,18 +43,15 @@ class User {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'username': username,
-        'email': email,
-        'phone': phone,
-        'website': website,
-        'address': address.toJson(),
-        'company': {
-          'name': company.name,
-          'catchPhrase': company.catchPhrase,
-        },
-      };
+    'id': id,
+    'name': name,
+    'username': username,
+    'email': email,
+    'phone': phone,
+    'website': website,
+    'address': address.toJson(),
+    'company': {'name': company.name, 'catchPhrase': company.catchPhrase},
+  };
 
   @override
   bool operator ==(Object other) => other is User && other.id == id;

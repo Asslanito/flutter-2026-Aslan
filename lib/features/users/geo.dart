@@ -6,9 +6,9 @@ class Geo {
 
   // The server sends strings: "-37.3159"
   factory Geo.fromJson(Map<String, dynamic> json) => Geo(
-        lat: double.parse(json['lat'] as String),
-        lng: double.parse(json['lng'] as String),
-      );
+    lat: double.parse(json['lat'] as String),
+    lng: double.parse(json['lng'] as String),
+  );
 
   Map<String, dynamic> toJson() => {'lat': '$lat', 'lng': '$lng'};
 }

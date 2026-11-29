@@ -6,8 +6,6 @@ import 'user.dart';
 import 'user_repository.dart';
 import 'users_cache.dart';
 
-
-
 class HttpUserRepository implements UserRepository {
   HttpUserRepository.live(this._api, this._cache);
 
@@ -55,7 +53,8 @@ class HttpUserRepository implements UserRepository {
   }
 
   User _user(dynamic value) {
-    if (value case {'address': {'geo': {'lat': final lat}}} when lat is! String) {
+    if (value case {'address': {'geo': {'lat': final lat}}}
+        when lat is! String) {
       throw const BadResponseException('users: lat is not a String');
     }
     return User.fromJson(value as Map<String, dynamic>);

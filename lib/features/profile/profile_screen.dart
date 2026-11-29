@@ -42,8 +42,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (!mounted) return;
     switch (status) {
       case PermissionStatus.granted ||
-            PermissionStatus.limited ||
-            PermissionStatus.provisional:
+          PermissionStatus.limited ||
+          PermissionStatus.provisional:
         final picked = await _picker.pickImage(
           source: ImageSource.camera,
           maxWidth: 1024,
@@ -51,8 +51,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         );
         await _adopt(picked);
       case PermissionStatus.denied:
-        _say('The camera is needed only to take your profile photo. '
-            'You can still choose one from the gallery.');
+        _say(
+          'The camera is needed only to take your profile photo. '
+          'You can still choose one from the gallery.',
+        );
       case PermissionStatus.restricted:
         _say('The camera is restricted on this device.');
       case PermissionStatus.permanentlyDenied:
