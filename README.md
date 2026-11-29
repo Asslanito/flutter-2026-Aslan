@@ -34,7 +34,7 @@ No issues found!
 flutter test --no-pub
 +10: All tests passed!
 dart format lib test
-Formatting applied
+Formatted source; verification command is dart format --output=none --set-exit-if-changed lib test
 bash tool/check_layers.sh
 No output
 ~~~
