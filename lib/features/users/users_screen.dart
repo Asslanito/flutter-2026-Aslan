@@ -8,9 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/api/api_exception.dart';
-import '../profile/profile_screen.dart';
+import 'widgets/users_header.dart';
 import '../settings/settings_model.dart';
-import '../settings/settings_screen.dart';
+
 import 'new_user_screen.dart';
 
 
@@ -22,7 +22,7 @@ class UsersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = context.watch<UsersModel>();
-    final city = context.select<SettingsModel, String?>((s) => s.city);
+    final city = context.watch<SettingsModel?>()?.city;
     final shown = city == null
         ? m.items
         : [
@@ -46,23 +46,7 @@ class UsersScreen extends StatelessWidget {
           };
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(city == null ? 'Users' : 'Users · $city'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.account_circle),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
-            ),
-          ),
-          IconButton(
-            icon: const Icon(Icons.settings),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-            ),
-          ),
-        ],
-      ),
+      appBar: UsersHeader(city:city),
       body: Column(
         children: [
           if (m.fromCache && m.error == null)
