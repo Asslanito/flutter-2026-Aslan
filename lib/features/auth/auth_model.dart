@@ -7,12 +7,12 @@ class InvalidCredentialsException implements Exception {
 }
 
 class AuthModel extends ChangeNotifier {
-  AuthModel(this._store, {String? token}) : _token = token;
+  AuthModel(this._store, {String? token}) : _signedIn = token != null;
 
   final SecureStore _store;
-  String? _token;
+  bool _signedIn;
 
-  bool get signedIn => _token != null;
+  bool get signedIn => _signedIn;
 
   /// Fake login: any password of 8+ characters works, after one second.
   Future<void> login(String email, String password) async {
@@ -20,13 +20,13 @@ class AuthModel extends ChangeNotifier {
     if (password.length < 8) throw const InvalidCredentialsException();
     final token = 'tok_${email.hashCode}';
     await _store.saveToken(token);
-    _token = token;
+    _signedIn = true;
     notifyListeners();
   }
 
   Future<void> logout() async {
     await _store.clear();
-    _token = null;
+    _signedIn = false;
     notifyListeners();
   }
 
