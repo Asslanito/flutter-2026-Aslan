@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "Screen Club",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "club",
+      "value": "http://127.0.0.1:3001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Catalogue",
+      "item": [
+        {
+          "name": "Find shows by title",
+          "request": {
+            "method": "GET",
+            "url": "https://api.tvmaze.com/search/shows?q=star"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Series contains a stable ID and title', () => { const s = pm.response.json()[0].show; pm.expect(s.id).to.be.a('number'); pm.expect(s.name).to.be.a('string'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Programme",
+      "item": [
+        {
+          "name": "Schedule a discussion",
+          "request": {
+            "method": "POST",
+            "url": "{{club}}/screenings",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"showId\":2746,\"showName\":\"Star\",\"day\":\"2027-01-20\",\"question\":\"How does the opening set the tone?\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Created a discussion', () => pm.expect(pm.response.code).to.be.oneOf([200,201]));",
+                  "pm.collectionVariables.set('screening', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read the discussion",
+          "request": {
+            "method": "GET",
+            "url": "{{club}}/screenings/{{screening}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Stored show ID matches', () => pm.expect(pm.response.json().showId).to.eql(2746));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Change its date",
+          "request": {
+            "method": "PUT",
+            "url": "{{club}}/screenings/{{screening}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"showId\":2746,\"showName\":\"Star\",\"day\":\"2027-01-21\",\"question\":\"How does the opening set the tone?\",\"id\":\"{{screening}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Date updated', () => pm.expect(pm.response.json().day).to.eql('2027-01-21'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove the test discussion",
+          "request": {
+            "method": "DELETE",
+            "url": "{{club}}/screenings/{{screening}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Discussion removed', () => pm.expect(pm.response.code).to.be.oneOf([200,204]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify removal",
+          "request": {
+            "method": "GET",
+            "url": "{{club}}/screenings/{{screening}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Removed item returns 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "uuid": "6b6bf1bd-ad27-4bf2-abd4-a3f3b1fe407a",
+  "lastMigration": 33,
+  "name": "Screen Club",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "127.0.0.1",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "5cee07d3-7896-4262-8851-6a8cbdb2b615",
+      "type": "crud",
+      "documentation": "",
+      "method": "",
+      "endpoint": "screenings",
+      "responses": [
+        {
+          "uuid": "3a99aed1-c790-4cc2-b395-d2f94a8e3c9e",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "tx81",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "5cee07d3-7896-4262-8851-6a8cbdb2b615"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [
+    {
+      "uuid": "a63a92ed-4a88-4afd-b9ea-853bbea479b8",
+      "id": "tx81",
+      "name": "Screenings",
+      "documentation": "",
+      "value": "[]"
+    }
+  ],
+  "callbacks": []
+}
