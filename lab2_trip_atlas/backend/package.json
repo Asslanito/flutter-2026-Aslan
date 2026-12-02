@@ -1,0 +1,10 @@
+{
+  "name": "trip-atlas-mock",
+  "private": true,
+  "scripts": {
+    "start": "json-server db.json --host 0.0.0.0 --port 3000"
+  },
+  "dependencies": {
+    "json-server": "1.0.0-beta.3"
+  }
+}
