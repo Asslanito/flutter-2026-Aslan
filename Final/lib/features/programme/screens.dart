@@ -37,7 +37,7 @@ class ProgrammeScreen extends StatelessWidget {
           Card(
             child: ListTile(
               title: Text(item.showName),
-              subtitle: Text('${item.day}\n${item.question}'),
+              subtitle: Text('${item.itineraryLabel}\n${item.question}'),
               onTap: () =>
                   openPage<void>(context, ScreeningScreen(controller, item)),
             ),
@@ -82,7 +82,7 @@ class _ScreeningState extends State<ScreeningScreen> {
       appBar: AppBar(title: const Text('Discussion details')),
       body: PageBody([
         Text(item.showName, style: Theme.of(context).textTheme.headlineMedium),
-        Text(item.day),
+        Text(item.itineraryLabel),
         const SizedBox(height: 16),
         Text(item.question, style: Theme.of(context).textTheme.titleLarge),
         const Divider(),
@@ -138,7 +138,15 @@ class _FormState extends State<ScreeningForm> {
     if (form.currentState?.validate() != true) return;
     final s = widget.initial;
     final ok = await widget.controller.save(
-      Screening(s.id, s.showId, s.showName, day.trim(), question.trim()),
+      Screening(
+        s.id,
+        s.showId,
+        s.showName,
+        day.trim(),
+        question.trim(),
+        countryCode: s.countryCode,
+        countryName: s.countryName,
+      ),
     );
     if (!mounted) return;
     if (ok) {
@@ -167,6 +175,7 @@ class _FormState extends State<ScreeningForm> {
                 widget.initial.showName,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
+              if (widget.initial.countryName case final name?) Text(name),
               const SizedBox(height: 16),
               TextFormField(
                 initialValue: day,

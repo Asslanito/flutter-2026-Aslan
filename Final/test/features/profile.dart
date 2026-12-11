@@ -7,6 +7,8 @@ import 'package:screen_club/features/profile/notifier.dart';
 import 'package:screen_club/features/profile/screens.dart';
 import 'package:screen_club/features/programme/repository.dart';
 
+import 'package:screen_club/features/destinations/repository.dart';
+
 import '../support.dart';
 
 void profileTests() {
@@ -46,18 +48,23 @@ void profileTests() {
     final vm = profile();
     await vm.restore();
     await tester.pumpWidget(
-      ClubApp(vm, FakeCatalogueRepository(), FakeProgrammeRepository()),
+      ClubApp(
+        vm,
+        FakeCatalogueRepository(),
+        FakeProgrammeRepository(),
+        const FakeDestinationRepository(),
+      ),
     );
     expect(find.text('Sign in'), findsOneWidget);
     await tester.enterText(find.byType(TextFormField), 'CLUB');
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Star Harbour'));
+    await tester.tap(find.text('Kazakhstan'));
     await tester.pumpAndSettle();
-    expect(find.text('Series details'), findsOneWidget);
+    expect(find.text('Plan a screening here'), findsOneWidget);
     await vm.expired();
     await tester.pumpAndSettle();
-    expect(find.text('Series details'), findsNothing);
+    expect(find.text('Plan a screening here'), findsNothing);
     expect(find.text('Sign in'), findsOneWidget);
     expect(await vm.repository.readToken(), isNull);
   });

@@ -6,6 +6,7 @@ import 'core/api_client.dart';
 import 'core/env.dart';
 import 'core/store.dart';
 import 'features/catalogue/repository.dart';
+import 'features/destinations/repository.dart';
 import 'features/profile/notifier.dart';
 import 'features/profile/repository.dart';
 import 'features/programme/repository.dart';
@@ -34,6 +35,12 @@ void main() {
           ? FakeCatalogueRepository()
           : TvCatalogueRepository(tv, JsonCache()),
       Env.fake ? FakeProgrammeRepository() : MockoonProgrammeRepository(club),
+      Env.fake
+          ? const FakeDestinationRepository()
+          : HttpDestinationRepository(
+              ApiClient(transport, Env.countries, profile.expired),
+              JsonCache(fileName: 'countries.json'),
+            ),
     ),
   );
   profile.restore();

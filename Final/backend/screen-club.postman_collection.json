@@ -11,6 +11,29 @@
   ],
   "item": [
     {
+      "name": "Destinations",
+      "item": [
+        {
+          "name": "Country directory",
+          "request": {
+            "url": "https://restcountries.conventus.de/v3.1/all?fields=name,cca3,region,capital",
+            "method": "GET"
+          },
+          "event": [
+            {
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Kazakhstan is available as a destination', () => pm.expect(pm.response.json().find(c => c.cca3 === 'KAZ').name.common).to.eql('Kazakhstan'));"
+                ]
+              },
+              "listen": "test"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Catalogue",
       "item": [
         {
@@ -50,7 +73,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\"showId\":2746,\"showName\":\"Star\",\"day\":\"2027-01-20\",\"question\":\"How does the opening set the tone?\"}"
+              "raw": "{\"showId\":2746,\"showName\":\"Star\",\"day\":\"2027-01-20\",\"question\":\"How does the opening set the tone?\",\"countryName\":\"Kazakhstan\",\"countryCode\":\"KAZ\"}"
             }
           },
           "event": [
@@ -97,7 +120,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\"showId\":2746,\"showName\":\"Star\",\"day\":\"2027-01-21\",\"question\":\"How does the opening set the tone?\",\"id\":\"{{screening}}\"}"
+              "raw": "{\"showId\":2746,\"showName\":\"Star\",\"day\":\"2027-01-21\",\"question\":\"How does the opening set the tone?\",\"id\":\"{{screening}}\",\"countryName\":\"Kazakhstan\",\"countryCode\":\"KAZ\"}"
             }
           },
           "event": [
@@ -106,7 +129,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Date updated', () => pm.expect(pm.response.json().day).to.eql('2027-01-21'));"
+                  "pm.test('Date updated', () => pm.expect(pm.response.json().day).to.eql('2027-01-21'));",
+                  "pm.test('The edit preserves the destination', () => pm.expect(pm.response.json().countryCode).to.eql('KAZ'));"
                 ]
               }
             }

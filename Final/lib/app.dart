@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'core/widgets.dart';
+import 'features/destinations/model.dart';
+import 'features/destinations/repository.dart';
+import 'features/destinations/notifier.dart';
+import 'features/destinations/screens.dart';
 import 'features/catalogue/model.dart';
 import 'features/catalogue/notifier.dart';
 import 'features/catalogue/repository.dart';
@@ -13,13 +17,20 @@ import 'features/programme/repository.dart';
 import 'features/programme/screens.dart';
 
 class ClubApp extends StatelessWidget {
-  const ClubApp(this.profile, this.catalogue, this.programme, {super.key});
+  const ClubApp(
+    this.profile,
+    this.catalogue,
+    this.programme,
+    this.destinations, {
+    super.key,
+  });
   final ProfileNotifier profile;
   final CatalogueRepository catalogue;
   final ProgrammeRepository programme;
+  final DestinationRepository destinations;
   ThemeData theme(Brightness brightness) => ThemeData(
     colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xff14665a),
+      seedColor: const Color(0xff16475b),
       brightness: brightness,
     ),
     useMaterial3: true,
@@ -51,16 +62,23 @@ class ClubApp extends StatelessWidget {
             )
           : profile.token == null
           ? LoginScreen(profile)
-          : ClubHome(profile, catalogue, programme),
+          : ClubHome(profile, catalogue, programme, destinations),
     ),
   );
 }
 
 class ClubHome extends StatefulWidget {
-  const ClubHome(this.profile, this.catalogue, this.programme, {super.key});
+  const ClubHome(
+    this.profile,
+    this.catalogue,
+    this.programme,
+    this.destinations, {
+    super.key,
+  });
   final ProfileNotifier profile;
   final CatalogueRepository catalogue;
   final ProgrammeRepository programme;
+  final DestinationRepository destinations;
   @override
   State<ClubHome> createState() => _HomeState();
 }
@@ -68,16 +86,19 @@ class ClubHome extends StatefulWidget {
 class _HomeState extends State<ClubHome> {
   late final CatalogueNotifier catalogue;
   late final ProgrammeNotifier programme;
+  late final DestinationsNotifier destinations;
   int selected = 0;
-  static const titles = ['Discover', 'Programme', 'Profile'];
+  static const titles = ['Destinations', 'Programme', 'Discover', 'Profile'];
   static const icons = [
-    Icons.movie_filter_outlined,
+    Icons.public,
     Icons.event_outlined,
+    Icons.movie_filter_outlined,
     Icons.person_outline,
   ];
   @override
   void initState() {
     super.initState();
+    destinations = DestinationsNotifier(widget.destinations)..refresh();
     catalogue = CatalogueNotifier(widget.catalogue)..refresh();
     programme = ProgrammeNotifier(widget.programme, widget.catalogue)
       ..refresh();
@@ -87,14 +108,36 @@ class _HomeState extends State<ClubHome> {
   void dispose() {
     catalogue.dispose();
     programme.dispose();
+    destinations.dispose();
     super.dispose();
   }
 
-  Future<void> schedule(Show show) async {
+  void plan(Country country) {
+    openPage<void>(
+      context,
+      Scaffold(
+        appBar: AppBar(title: Text('Screening in ${country.name}')),
+        body: CatalogueScreen(catalogue, (show) => schedule(show, country)),
+      ),
+    );
+  }
+
+  Future<void> schedule(Show show, [Country? country]) async {
     final today = DateTime.now().toIso8601String().split('T').first;
     final saved = await openPage<bool>(
       context,
-      ScreeningForm(programme, Screening('', show.id, show.name, today, '')),
+      ScreeningForm(
+        programme,
+        Screening(
+          '',
+          show.id,
+          show.name,
+          today,
+          '',
+          countryCode: country?.code,
+          countryName: country?.name,
+        ),
+      ),
     );
     if (saved == true && mounted) {
       Navigator.popUntil(context, (route) => route.isFirst);
@@ -107,9 +150,31 @@ class _HomeState extends State<ClubHome> {
     if (i == 1) programme.refresh();
   }
 
+  List<Widget> destinationActions() => [
+    ListenableBuilder(
+      listenable: programme,
+      builder: (_, _) => IconButton(
+        tooltip: 'Club itinerary',
+        onPressed: () => select(1),
+        icon: Badge.count(
+          count: programme.items.length,
+          isLabelVisible: programme.items.isNotEmpty && programme.error == null,
+          child: const Icon(Icons.event_outlined),
+        ),
+      ),
+    ),
+    IconButton(
+      tooltip: 'Appearance',
+      onPressed: () => openPage<void>(context, SettingsScreen(widget.profile)),
+      icon: const Icon(Icons.settings_outlined),
+    ),
+  ];
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(titles[selected])),
+    appBar: AppBar(
+      title: Text(titles[selected]),
+      actions: selected == 0 ? destinationActions() : null,
+    ),
     drawer: Drawer(
       child: SafeArea(
         child: ListView(
@@ -136,8 +201,9 @@ class _HomeState extends State<ClubHome> {
       ),
     ),
     body: switch (selected) {
-      0 => CatalogueScreen(catalogue, schedule),
-      1 => ProgrammeScreen(programme, () => select(0)),
+      0 => DestinationsScreen(destinations, programme, plan),
+      2 => CatalogueScreen(catalogue, schedule),
+      1 => ProgrammeScreen(programme, () => select(2)),
       _ => ListenableBuilder(
         listenable: widget.profile,
         builder: (_, _) => ProfileScreen(widget.profile),

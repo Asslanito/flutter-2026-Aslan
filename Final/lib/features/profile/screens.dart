@@ -33,7 +33,7 @@ class _LoginState extends State<LoginScreen> {
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             const Text(
-              'Find a series and bring a question to your club. Sign in with the demo code CLUB.',
+              'Choose a destination and plan a screening for your travelling film club. Sign in with the demo code CLUB.',
             ),
             const SizedBox(height: 20),
             TextFormField(
@@ -164,6 +164,7 @@ class AboutScreen extends StatelessWidget {
         'Version': Env.version,
         'Mode': Env.fake ? 'Fake' : 'Real',
         'Environment': Env.name,
+        'Destinations host': Env.countriesHost,
         'Catalogue host': Uri.parse(Env.catalogue).authority,
         'Programme host': Uri.parse(Env.collection).authority,
         'Catalogue credit': 'TVmaze · CC BY-SA · https://www.tvmaze.com',

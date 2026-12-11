@@ -4,6 +4,11 @@ abstract final class Env {
     'ENVIRONMENT',
     defaultValue: 'campus',
   );
+  static const countriesHost = String.fromEnvironment(
+    'API_HOST',
+    defaultValue: 'restcountries.conventus.de',
+  );
+  static const countries = 'https://$countriesHost';
   static const catalogue = 'https://api.tvmaze.com';
   static const collection = String.fromEnvironment(
     'CRUD_URL',
@@ -11,6 +16,6 @@ abstract final class Env {
   );
   static const version = String.fromEnvironment(
     'APP_VERSION',
-    defaultValue: '1.1.0+2',
+    defaultValue: '1.2.0+3',
   );
 }

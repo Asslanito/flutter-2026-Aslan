@@ -5,11 +5,13 @@ import 'package:screen_club/core/api_client.dart';
 import 'package:screen_club/core/errors.dart';
 
 import 'features/catalogue.dart';
+import 'features/destinations.dart';
 import 'features/profile.dart';
 import 'features/flow.dart';
 import 'features/programme.dart';
 
 void main() {
+  destinationTests();
   flowTests();
   catalogueTests();
   programmeTests();

@@ -5,6 +5,8 @@ import 'package:screen_club/features/catalogue/repository.dart';
 import 'package:screen_club/features/catalogue/screens.dart';
 import 'package:screen_club/features/programme/repository.dart';
 
+import 'package:screen_club/features/destinations/repository.dart';
+
 import '../support.dart';
 
 void flowTests() {
@@ -15,7 +17,12 @@ void flowTests() {
     await vm.restore();
     await vm.login('CLUB');
     await tester.pumpWidget(
-      ClubApp(vm, FakeCatalogueRepository(), FakeProgrammeRepository()),
+      ClubApp(
+        vm,
+        FakeCatalogueRepository(),
+        FakeProgrammeRepository(),
+        const FakeDestinationRepository(),
+      ),
     );
     await tester.pumpAndSettle();
     Future<void> tap(String label) async {
@@ -24,14 +31,18 @@ void flowTests() {
       await tester.pumpAndSettle();
     }
 
+    await tap('Kazakhstan');
+    await tap('Plan a screening here');
     await tap('Star Harbour');
     await tap('Schedule discussion');
+    expect(find.text('Kazakhstan'), findsOneWidget);
     await tester.enterText(
       find.byType(TextFormField).last,
       'Who sends the radio signal?',
     );
     await tap('Save discussion');
     expect(find.text('Programme'), findsOneWidget);
+    expect(find.textContaining('Kazakhstan'), findsOneWidget);
     await tap('Star Harbour');
     await tap('Edit discussion');
     await tester.enterText(
@@ -40,6 +51,7 @@ void flowTests() {
     );
     await tap('Save discussion');
     expect(find.text('Who received the message?'), findsOneWidget);
+    expect(find.textContaining('Kazakhstan'), findsOneWidget);
     await tap('Remove discussion');
     await tap('Cancel');
     expect(find.text('Discussion details'), findsOneWidget);

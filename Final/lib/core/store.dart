@@ -27,10 +27,13 @@ class Preferences {
 }
 
 class JsonCache {
-  JsonCache({this.directory = getApplicationDocumentsDirectory});
+  JsonCache({
+    this.directory = getApplicationDocumentsDirectory,
+    this.fileName = 'catalogue.json',
+  });
+  final String fileName;
   final Future<Directory> Function() directory;
-  Future<File> get _file async =>
-      File('${(await directory()).path}/catalogue.json');
+  Future<File> get _file async => File('${(await directory()).path}/$fileName');
   Future<Object?> read() async {
     final file = await _file;
     if (await file.exists()) return jsonDecode(await file.readAsString());

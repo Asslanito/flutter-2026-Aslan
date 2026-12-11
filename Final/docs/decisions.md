@@ -1,5 +1,6 @@
 Decision | Owner | Rejected alternative
 --- | --- | ---
+Identify a tour stop by its three-letter country code | A | Matching the destination by its displayed name
 Search TVmaze after a 350 ms pause | A | Downloading and filtering the catalogue
 Keep the last successful query with its UTC timestamp | A | Treating cached shows as fresh
 Discard responses from superseded searches | A | Letting the slowest request replace the screen

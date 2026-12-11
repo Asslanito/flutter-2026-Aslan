@@ -2,10 +2,28 @@ import '../../core/errors.dart';
 import '../catalogue/model.dart';
 
 class Screening {
-  const Screening(this.id, this.showId, this.showName, this.day, this.question);
+  const Screening(
+    this.id,
+    this.showId,
+    this.showName,
+    this.day,
+    this.question, {
+    this.countryCode,
+    this.countryName,
+  });
   final String id, showName, day, question;
   final int showId;
-  Screening withId(String id) => Screening(id, showId, showName, day, question);
+  final String? countryCode, countryName;
+  String get itineraryLabel => [day, ?countryName].join(' · ');
+  Screening withId(String id) => Screening(
+    id,
+    showId,
+    showName,
+    day,
+    question,
+    countryCode: countryCode,
+    countryName: countryName,
+  );
   Show? resolve(Iterable<Show> catalogue) {
     for (final show in catalogue) {
       if (show.id == showId) return show;
@@ -23,6 +41,8 @@ class Screening {
       requiredField<String>(row, 'showName'),
       requiredField<String>(row, 'day'),
       requiredField<String>(row, 'question'),
+      countryCode: requiredField<String?>(row, 'countryCode'),
+      countryName: requiredField<String?>(row, 'countryName'),
     );
   }
   Map<String, Object?> toJson() => {
@@ -30,6 +50,8 @@ class Screening {
     'showName': showName,
     'day': day,
     'question': question,
+    if (countryCode != null) 'countryCode': countryCode,
+    if (countryName != null) 'countryName': countryName,
   };
 }
 

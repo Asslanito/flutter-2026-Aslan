@@ -1,6 +1,6 @@
 name: screen_club
-description: Programme student screening discussions.
-version: 1.1.0+2
+description: Plan a student film club tour by country and schedule screenings.
+version: 1.2.0+3
 publish_to: none
 environment:
   sdk: ^3.13.0
