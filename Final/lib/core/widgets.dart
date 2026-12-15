@@ -64,7 +64,7 @@ class AdaptivePair extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      if (box.maxWidth >= 600)
+      if (MediaQuery.sizeOf(context).width >= 600 && box.maxWidth >= 540)
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

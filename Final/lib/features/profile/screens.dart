@@ -16,7 +16,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginState extends State<LoginScreen> {
   final form = GlobalKey<FormState>();
-  String code = '';
+  String login = '', password = '';
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Screen Club')),
@@ -33,13 +33,24 @@ class _LoginState extends State<LoginScreen> {
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             const Text(
-              'Choose a destination and plan a screening for your travelling film club. Sign in with the demo code CLUB.',
+              'Demo sign-in accepts any login and password. Use made-up details.',
             ),
             const SizedBox(height: 20),
             TextFormField(
-              decoration: const InputDecoration(labelText: 'Club code'),
-              validator: validateCode,
-              onChanged: (s) => code = s,
+              decoration: const InputDecoration(labelText: 'Login'),
+              validator: validateLogin,
+              textInputAction: TextInputAction.next,
+              onChanged: (s) => login = s,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              decoration: const InputDecoration(labelText: 'Password'),
+              validator: validatePassword,
+              obscureText: true,
+              autocorrect: false,
+              enableSuggestions: false,
+              textInputAction: TextInputAction.done,
+              onChanged: (s) => password = s,
               onFieldSubmitted: (_) => submit(),
             ),
             if (widget.profile.error case final error?) Text(error),
@@ -54,7 +65,8 @@ class _LoginState extends State<LoginScreen> {
     ]),
   );
   void submit() {
-    if (form.currentState?.validate() == true) widget.profile.login(code);
+    if (form.currentState?.validate() == true)
+      widget.profile.login(login, password);
   }
 }
 
@@ -76,6 +88,14 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  Future<void> replacePortrait(BuildContext context) async {
+    if (controller.profile.photo != null &&
+        !await confirm(context, 'Replace portrait?', 'Replace')) {
+      return;
+    }
+    if (context.mounted) await controller.photo();
+  }
+
   @override
   Widget build(BuildContext context) {
     final photo = controller.profile.photo;
@@ -92,7 +112,9 @@ class ProfileScreen extends StatelessWidget {
             ),
             OutlinedButton.icon(
               icon: const Icon(Icons.camera_alt_outlined),
-              onPressed: controller.busy ? null : controller.photo,
+              onPressed: controller.busy
+                  ? null
+                  : () => replacePortrait(context),
               label: Text(Env.fake ? 'Use demo portrait' : 'Take portrait'),
             ),
             if (controller.error case final e?) Text(e),

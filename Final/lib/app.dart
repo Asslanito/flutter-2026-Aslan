@@ -88,11 +88,11 @@ class _HomeState extends State<ClubHome> {
   late final ProgrammeNotifier programme;
   late final DestinationsNotifier destinations;
   int selected = 0;
-  static const titles = ['Destinations', 'Programme', 'Discover', 'Profile'];
+  static const titles = ['Discover', 'Programme', 'Destinations', 'Profile'];
   static const icons = [
-    Icons.public,
-    Icons.event_outlined,
     Icons.movie_filter_outlined,
+    Icons.event_outlined,
+    Icons.public,
     Icons.person_outline,
   ];
   @override
@@ -141,7 +141,8 @@ class _HomeState extends State<ClubHome> {
     );
     if (saved == true && mounted) {
       Navigator.popUntil(context, (route) => route.isFirst);
-      select(1);
+      // save() already refreshed the programme.
+      setState(() => selected = 1);
     }
   }
 
@@ -173,7 +174,7 @@ class _HomeState extends State<ClubHome> {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       title: Text(titles[selected]),
-      actions: selected == 0 ? destinationActions() : null,
+      actions: selected == 0 || selected == 2 ? destinationActions() : null,
     ),
     drawer: Drawer(
       child: SafeArea(
@@ -201,9 +202,9 @@ class _HomeState extends State<ClubHome> {
       ),
     ),
     body: switch (selected) {
-      0 => DestinationsScreen(destinations, programme, plan),
-      2 => CatalogueScreen(catalogue, schedule),
-      1 => ProgrammeScreen(programme, () => select(2)),
+      0 => CatalogueScreen(catalogue, schedule),
+      2 => DestinationsScreen(destinations, programme, plan),
+      1 => ProgrammeScreen(programme, () => select(0)),
       _ => ListenableBuilder(
         listenable: widget.profile,
         builder: (_, _) => ProfileScreen(widget.profile),

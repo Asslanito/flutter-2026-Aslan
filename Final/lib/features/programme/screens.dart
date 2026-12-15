@@ -14,16 +14,12 @@ class ProgrammeScreen extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: controller,
     builder: (_, _) => PageBody([
+      Text(controller.source, style: Theme.of(context).textTheme.bodyMedium),
+      const SizedBox(height: 12),
       if (controller.loading)
         const Center(child: CircularProgressIndicator())
       else if (controller.error case final e?)
         ErrorPanel(e, controller.refresh)
-      else if (controller.items.isEmpty)
-        Notice(
-          'Your programme is empty. Pick a series to plan the first discussion.',
-          'Find a series',
-          discover,
-        )
       else ...[
         Align(
           alignment: Alignment.centerLeft,
@@ -33,6 +29,12 @@ class ProgrammeScreen extends StatelessWidget {
             label: const Text('Refresh programme'),
           ),
         ),
+        if (controller.items.isEmpty)
+          Notice(
+            'Your programme is empty. Pick a series to plan the first discussion.',
+            'Find a series',
+            discover,
+          ),
         for (final item in controller.items)
           Card(
             child: ListTile(

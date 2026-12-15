@@ -26,7 +26,7 @@ class ApiClient {
     if (credential != null)
       request.headers['Authorization'] = 'Bearer $credential';
     if (body != null) {
-      request.headers['Content-Type'] = 'application/json';
+      request.headers['Content-Type'] = 'application/json; charset=utf-8';
       request.body = jsonEncode(body);
     }
     try {
@@ -49,6 +49,8 @@ class ApiClient {
     } on TimeoutException {
       throw const NoConnection();
     } on SocketException {
+      throw const NoConnection();
+    } on HandshakeException {
       throw const NoConnection();
     } on http.ClientException {
       throw const NoConnection();

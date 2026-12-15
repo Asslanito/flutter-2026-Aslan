@@ -8,6 +8,8 @@ class Profile {
   Profile withPhoto(String value) => Profile(theme: theme, photo: value);
 }
 
-String? validateCode(String? value) => value?.trim().toUpperCase() == 'CLUB'
-    ? null
-    : 'Enter the demo club code CLUB.';
+String? validateLogin(String? value) =>
+    (value ?? '').trim().isEmpty ? 'Enter a login.' : null;
+
+String? validatePassword(String? value) =>
+    (value ?? '').trim().isEmpty ? 'Enter a password.' : null;

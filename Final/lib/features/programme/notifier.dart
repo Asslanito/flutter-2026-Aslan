@@ -8,6 +8,17 @@ import 'repository.dart';
 class ProgrammeNotifier extends Controller {
   ProgrammeNotifier(this.repository, this.catalogue);
   final ProgrammeRepository repository;
+  String get source {
+    final endpoint = repository.endpoint;
+    if (endpoint == null) return 'Offline demo · in memory';
+    final state = loading
+        ? 'Connecting'
+        : error == null
+        ? 'Loaded'
+        : 'Failed';
+    return 'Mockoon · $state\n$endpoint';
+  }
+
   final CatalogueRepository catalogue;
   List<Screening> items = [];
   bool loading = true, busy = false;

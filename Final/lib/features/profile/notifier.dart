@@ -22,8 +22,10 @@ class ProfileNotifier extends Controller {
     });
   }
 
-  Future<void> login(String code) async {
-    if (validateCode(code) != null) return;
+  Future<void> login(String login, String password) async {
+    if (validateLogin(login) != null || validatePassword(password) != null) {
+      return;
+    }
     await _run(() async {
       const value = 'screen-club-demo';
       await repository.writeToken(value);

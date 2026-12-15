@@ -1,4 +1,10 @@
-# GitHub Release drafts
+# Screen Club releases
+
+## v1.3.0 · Screen Club
+
+Discover a series, prepare a discussion question and save it to Mockoon. Programme shows the server address and request state. The Windows launcher supports Android Emulator, an offline demo and an arm64 phone with USB reverse. This version accepts two nonblank demo fields.
+
+Use fake-arm64 for offline phones, usb-arm64 for tethered phones, and real-x64 for the Windows Android emulator. The real-arm64 build targets the emulator host alias unless built with a custom URL. Keep symbols private.
 
 ## v1.2.0 · Travelling film club
 
@@ -12,6 +18,6 @@ Saving a new discussion returns to the programme. Android Back follows the scree
 
 Discover a series, schedule and edit a discussion, and manage a device profile. Demo mode runs offline. Real mode uses TVmaze and Mockoon. Install one of the two signed arm64 APKs. The demo login code is CLUB.
 
-For each tag, upload its fake and real APKs from `build/releases/<tag>/`. Retain its source snapshot and both symbol archives. The real variant targets Mockoon through the Android emulator host alias by default. Set a reachable HTTPS CRUD host before building for a standalone phone.
+[Milestone v1.0.0](https://github.com/Asslanito/flutter-2026-Aslan/releases/tag/v1.0.0) · [Final v1.3.0](https://github.com/Asslanito/flutter-2026-Aslan/releases/tag/v1.3.0)
 
-Publication dates and release URLs belong here after the pair publishes them.
+The milestone source was recovered from the original local 1.0.0 archive. Publication does not prove a week-15 submission. Versions 1.1 and 1.2 are intermediate builds.

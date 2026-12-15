@@ -12,13 +12,29 @@ import 'package:screen_club/features/destinations/repository.dart';
 import '../support.dart';
 
 void profileTests() {
+  testWidgets('replacing an existing portrait needs confirmation', (
+    tester,
+  ) async {
+    final vm = profile();
+    await vm.photo();
+    await screen(tester, ProfileScreen(vm));
+    await tester.tap(find.byIcon(Icons.camera_alt_outlined));
+    await tester.pumpAndSettle();
+    expect(find.text('Replace portrait?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.text('Replace portrait?'), findsNothing);
+    expect(vm.profile.photo, 'demo');
+  });
   test('login persists, restores and clears the token', () async {
     final store = MemorySession();
     final repo = MemoryProfile(store);
     final first = ProfileNotifier(repo);
-    await first.login('no');
+    await first.login('   ', 'valid');
     expect(store.value, isNull);
-    await first.login('club');
+    await first.login('user', '  ');
+    expect(store.value, isNull);
+    await first.login('aslan', '123');
     expect(store.value, isNotNull);
     final restarted = ProfileNotifier(repo);
     await restarted.restore();
@@ -56,15 +72,20 @@ void profileTests() {
       ),
     );
     expect(find.text('Sign in'), findsOneWidget);
-    await tester.enterText(find.byType(TextFormField), 'CLUB');
+    await tester.tap(find.text('Sign in'));
+    await tester.pump();
+    expect(find.text('Enter a login.'), findsOneWidget);
+    expect(find.text('Enter a password.'), findsOneWidget);
+    await tester.enterText(find.byType(TextFormField).first, 'guest42');
+    await tester.enterText(find.byType(TextFormField).last, 'x');
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Kazakhstan'));
+    await tester.tap(find.text('Star Harbour'));
     await tester.pumpAndSettle();
-    expect(find.text('Plan a screening here'), findsOneWidget);
+    expect(find.text('Schedule discussion'), findsOneWidget);
     await vm.expired();
     await tester.pumpAndSettle();
-    expect(find.text('Plan a screening here'), findsNothing);
+    expect(find.text('Schedule discussion'), findsNothing);
     expect(find.text('Sign in'), findsOneWidget);
     expect(await vm.repository.readToken(), isNull);
   });

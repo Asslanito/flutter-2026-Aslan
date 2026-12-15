@@ -1,5 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:screen_club/core/api_client.dart';
 import 'package:screen_club/core/errors.dart';
 import 'package:screen_club/features/catalogue/repository.dart';
 import 'package:screen_club/features/programme/model.dart';
@@ -19,6 +24,85 @@ class OfflineProgramme extends FakeProgrammeRepository {
 }
 
 void programmeTests() {
+  testWidgets('Mockoon 503 shows the endpoint and Retry loads a discussion', (
+    tester,
+  ) async {
+    var calls = 0;
+    final api = ApiClient(
+      MockClient((request) async {
+        expect(request.url.path, '/screenings');
+        if (++calls == 1) return http.Response('', 503);
+        return http.Response(
+          '[{"id":1,"showId":2,"showName":"Star Maps","day":"2030-01-01","question":"What changed?"}]',
+          200,
+        );
+      }),
+      'http://10.0.2.2:3001',
+      () async {},
+    );
+    final vm = ProgrammeNotifier(
+      MockoonProgrammeRepository(api),
+      FakeCatalogueRepository(),
+    );
+    await screen(tester, ProgrammeScreen(vm, () {}));
+    expect(find.textContaining('Connecting'), findsOneWidget);
+    await vm.refresh();
+    await tester.pump();
+    expect(find.textContaining('503'), findsOneWidget);
+    expect(find.textContaining('Mockoon · Failed'), findsOneWidget);
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Mockoon · Loaded'), findsOneWidget);
+    expect(find.text('Star Maps'), findsOneWidget);
+    expect(calls, 2);
+  });
+  test(
+    'HTTP writes preserve Cyrillic, auth and the encoded resource ID',
+    () async {
+      final requests = <String>[];
+      final repo = MockoonProgrammeRepository(
+        ApiClient(
+          MockClient((request) async {
+            requests.add('${request.method} ${request.url.path}');
+            expect(request.headers['Authorization'], 'Bearer session');
+            if (request.method != 'DELETE') {
+              final body = jsonDecode(utf8.decode(request.bodyBytes));
+              expect(body['question'], 'Что изменилось?');
+              expect(body['id'], request.method == 'POST' ? null : 'a/b');
+            }
+            return http.Response('', 204);
+          }),
+          'http://localhost:3001',
+          () async {},
+          token: () => 'session',
+        ),
+      );
+      const item = Screening('', 1, 'Star', '2030-01-01', 'Что изменилось?');
+      await repo.save(item);
+      await repo.save(item.withId('a/b'));
+      await repo.remove('a/b');
+      expect(requests, [
+        'POST /screenings',
+        'PUT /screenings/a%2Fb',
+        'DELETE /screenings/a%2Fb',
+      ]);
+    },
+  );
+  testWidgets(
+    'offline programme retries without silently switching to cached items',
+    (tester) async {
+      final repo = OfflineProgramme();
+      final vm = ProgrammeNotifier(repo, FakeCatalogueRepository());
+      await vm.refresh();
+      await screen(tester, ProgrammeScreen(vm, () {}));
+      expect(find.textContaining('Offline.'), findsOneWidget);
+      repo.offline = false;
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+      expect(find.text('Find a series'), findsOneWidget);
+      expect(find.textContaining('Offline.'), findsNothing);
+    },
+  );
   const draft = Screening(
     '',
     2,

@@ -16,6 +16,6 @@ abstract final class Env {
   );
   static const version = String.fromEnvironment(
     'APP_VERSION',
-    defaultValue: '1.2.0+3',
+    defaultValue: '1.3.0+4',
   );
 }

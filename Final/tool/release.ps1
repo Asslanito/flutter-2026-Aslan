@@ -10,23 +10,28 @@ $stage = Join-Path ([IO.Path]::GetTempPath()) ('screen-club-' + [guid]::NewGuid(
 New-Item -ItemType Directory -Path $stage,$destination -Force | Out-Null
 foreach ($part in 'lib','android','test','backend','tool','docs') {
   if (Test-Path "$root/$part") {
-    & robocopy "$root/$part" "$stage/$part" /E /XD .gradle .kotlin .cxx build /XF key.properties *.jks *.keystore *.iml local.properties /NFL /NDL /NJH /NJS /NP | Out-Null
+    & robocopy "$root/$part" "$stage/$part" /E /XD .gradle .kotlin .cxx build /XF key.properties *.jks *.keystore *.p12 *.iml local.properties /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw "Could not stage $part" }
   }
 }
-Get-ChildItem -LiteralPath $root -File | Where-Object { $_.Name -match '^(pubspec\.(yaml|lock)|analysis_options.yaml|.*\.md|\.gitignore|\.metadata)$' } | Copy-Item -Destination $stage
+Get-ChildItem -LiteralPath $root -File | Where-Object { $_.Name -match '^(pubspec\.(yaml|lock)|analysis_options.yaml|DEMO.cmd|.*\.md|\.gitignore|\.metadata)$' } | Copy-Item -Destination $stage
 Push-Location $stage
 try {
   $sources = Get-ChildItem -Force | Select-Object -ExpandProperty FullName
   Compress-Archive -Path $sources -DestinationPath "$destination/source.zip" -Force
   flutter pub get --offline
   if ($LASTEXITCODE -ne 0) { throw 'Offline pub get failed. Run flutter pub get first.' }
-  foreach ($mode in 'fake','real') {
+  foreach ($mode in 'real','fake','usb') {
     $fake = ($mode -eq 'fake').ToString().ToLowerInvariant()
     $symbols = "$stage/symbols-$mode"
-    flutter build apk --release --split-per-abi --no-pub --target-platform android-arm64 --obfuscate "--split-debug-info=$symbols" "--dart-define=USE_FAKES=$fake" "--dart-define=APP_VERSION=$version" "--dart-define=ENVIRONMENT=$Environment" "--dart-define=CRUD_URL=$CrudUrl"
+    $url = if ($mode -eq 'usb') { 'http://127.0.0.1:3001' } else { $CrudUrl }
+    $platforms = if ($mode -eq 'usb') { 'android-arm64' } else { 'android-arm64,android-x64' }
+    flutter build apk --release --split-per-abi --no-pub --target-platform $platforms --obfuscate "--split-debug-info=$symbols" "--dart-define=USE_FAKES=$fake" "--dart-define=APP_VERSION=$version" "--dart-define=ENVIRONMENT=$Environment" "--dart-define=CRUD_URL=$url"
     if ($LASTEXITCODE -ne 0) { throw "Build failed for $mode" }
     Copy-Item 'build/app/outputs/flutter-apk/app-arm64-v8a-release.apk' "$destination/screen-club-$tag-$mode-arm64.apk"
+    if ($mode -ne 'usb') {
+      Copy-Item 'build/app/outputs/flutter-apk/app-x86_64-release.apk' "$destination/screen-club-$tag-$mode-x64.apk"
+    }
     Compress-Archive -Path "$symbols/*" -DestinationPath "$destination/symbols-$mode.zip" -Force
   }
 } finally {
@@ -38,6 +43,3 @@ try {
     Remove-Item -LiteralPath $resolved -Recurse -Force
   }
 }
-
-
-

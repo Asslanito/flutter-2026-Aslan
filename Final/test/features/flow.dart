@@ -15,7 +15,7 @@ void flowTests() {
   ) async {
     final vm = profile();
     await vm.restore();
-    await vm.login('CLUB');
+    await vm.login('student', 'demo');
     await tester.pumpWidget(
       ClubApp(
         vm,
@@ -31,6 +31,10 @@ void flowTests() {
       await tester.pumpAndSettle();
     }
 
+    expect(find.text('Search series'), findsOneWidget);
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tap('Destinations');
     await tap('Kazakhstan');
     await tap('Plan a screening here');
     await tap('Star Harbour');
@@ -73,7 +77,7 @@ void flowTests() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
     final show = FakeCatalogueRepository.shows.first;
-    for (final width in [580.0, 660.0]) {
+    for (final width in [320.0, 599.0, 600.0, 660.0]) {
       tester.view.physicalSize = Size(width, 1200);
       await tester.pumpWidget(
         MaterialApp(

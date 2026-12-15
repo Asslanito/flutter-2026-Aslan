@@ -3,12 +3,15 @@ import '../../core/errors.dart';
 import 'model.dart';
 
 abstract interface class ProgrammeRepository {
+  String? get endpoint;
   Future<List<Screening>> all();
   Future<void> save(Screening item);
   Future<void> remove(String id);
 }
 
 class FakeProgrammeRepository implements ProgrammeRepository {
+  @override
+  String? get endpoint => null;
   final Map<String, Screening> _items = {};
   int _next = 1;
   @override
@@ -30,6 +33,8 @@ class FakeProgrammeRepository implements ProgrammeRepository {
 class MockoonProgrammeRepository implements ProgrammeRepository {
   MockoonProgrammeRepository(this.api);
   final ApiClient api;
+  @override
+  String get endpoint => '${api.base}/screenings';
   @override
   Future<List<Screening>> all() async {
     final data = await api.request('GET', 'screenings');
