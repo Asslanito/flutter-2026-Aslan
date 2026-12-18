@@ -1,0 +1,8 @@
+flutter analyze --no-pub
+No issues found!
+flutter test --no-pub
++10: All tests passed!
+dart format --output=none --set-exit-if-changed lib test
+0 changed
+bash tool/check_layers.sh
+No output

@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "Trip Atlas APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Find Kazakhstan",
+      "request": {
+        "method": "GET",
+        "url": "https://restcountries.conventus.de/v3.1/name/kazakhstan?fields=name,cca3,region,population,capital,maps"
+      }
+    },
+    {
+      "name": "List trips",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/trips"
+      }
+    },
+    {
+      "name": "Create trip",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/trips",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"country\": \"Kazakhstan\", \"date\": \"2027-05-01\", \"status\": \"Planned\", \"budget\": 250, \"notes\": \"Astana\", \"rating\": 4}"
+        }
+      }
+    },
+    {
+      "name": "Read trip",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/trips/{{id}}"
+      }
+    },
+    {
+      "name": "Update trip",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/trips/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"country\": \"Kazakhstan\", \"date\": \"2027-05-01\", \"status\": \"Planned\", \"budget\": 250, \"notes\": \"Astana\", \"rating\": 4}"
+        }
+      }
+    },
+    {
+      "name": "Delete trip",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/trips/{{id}}"
+      }
+    }
+  ]
+}

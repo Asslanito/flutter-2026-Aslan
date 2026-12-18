@@ -1,0 +1,4 @@
+Signer #1 certificate DN: CN=Aslan, OU=Mobile Development, O=Coursework, C=KZ
+Signer #1 certificate SHA-256 digest: c1067df935aa51b16b800e41ef0c97152af012195ea0813411dbc42b1835c9f7
+Signer #1 certificate SHA-1 digest: 17fbbcec3ef9c97ac9ddf78a3bd7643b198f4cc7
+Signer #1 certificate MD5 digest: 70e353297ceae08b1b65f3b466767061

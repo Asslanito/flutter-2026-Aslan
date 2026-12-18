@@ -1,0 +1,30 @@
+{
+  "remaining": [],
+  "created": {
+    "id": "ecbf",
+    "country": "Kazakhstan",
+    "date": "2027-05-01",
+    "notes": "CRUD verification",
+    "budget": 250,
+    "rating": 4,
+    "status": "Planned"
+  },
+  "updated": {
+    "country": "Kazakhstan",
+    "date": "2027-05-01",
+    "notes": "CRUD verification",
+    "budget": 250,
+    "rating": 4,
+    "status": "Visited",
+    "id": "ecbf"
+  },
+  "read": {
+    "id": "ecbf",
+    "country": "Kazakhstan",
+    "date": "2027-05-01",
+    "notes": "CRUD verification",
+    "budget": 250,
+    "rating": 4,
+    "status": "Planned"
+  }
+}
